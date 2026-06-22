@@ -1,0 +1,53 @@
+// ════════════════════════════════════
+// Verto AI — Design Tokens
+// ════════════════════════════════════
+
+$brand: #E8381A;
+$brand-dark: #C42D10;
+$brand-light: #FFF3F0;
+$brand-mid: #FF6B35;
+
+$ink: #0A0A0A;
+$ink-2: #2D2D2D;
+$ink-3: #6B6B6B;
+$ink-4: #9B9B9B;
+
+$border: #EBEBEB;
+$border-2: #F0F0F0;
+
+$bg: #FFFFFF;
+$bg-2: #F8F8F8;
+$bg-3: #F3F3F3;
+
+$success: #16A34A;
+$success-bg: #F0FDF4;
+$success-border: #BBF7D0;
+
+$warning: #D97706;
+$warning-bg: #FFFBEB;
+
+$blue: #2563EB;
+$blue-bg: #EFF6FF;
+
+$purple: #7C3AED;
+$purple-bg: #F5F3FF;
+
+$radius-sm: 8px;
+$radius: 12px;
+$radius-lg: 16px;
+$radius-xl: 20px;
+
+$shadow-xs: 0 1px 2px rgba(0, 0, 0, .05);
+$shadow: 0 1px 4px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .07);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, .1), 0 2px 8px rgba(0, 0, 0, .06);
+$shadow-xl: 0 20px 60px rgba(0, 0, 0, .12);
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}

@@ -1,0 +1,268 @@
+@use './variables' as v;
+
+.authWrap {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.authLeft {
+  width: 520px;
+  flex-shrink: 0;
+  background: linear-gradient(160deg, #0F0F0F 0%, #1a1a1a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow1 {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 56, 26, .25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.glow2 {
+  position: absolute;
+  bottom: -80px;
+  left: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 56, 26, .12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1;
+  position: relative;
+}
+
+.brandIcon {
+  width: 40px;
+  height: 40px;
+  background: v.$brand;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.brandName {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.4px;
+}
+
+.leftBody {
+  z-index: 1;
+  position: relative;
+  margin: auto 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(232, 56, 26, .15);
+  border: 1px solid rgba(232, 56, 26, .3);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: v.$brand;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  background: v.$brand;
+  border-radius: 50%;
+}
+
+.h1 {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #fff;
+  margin-bottom: 20px;
+
+  em {
+    color: v.$brand;
+    font-style: normal;
+  }
+}
+
+.p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, .55);
+  line-height: 1.75;
+  max-width: 380px;
+}
+
+.stats {
+  display: flex;
+  gap: 36px;
+  z-index: 1;
+  position: relative;
+}
+
+.statItem {
+  .val {
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -.5px;
+  }
+
+  .lbl {
+    font-size: 12px;
+    color: rgba(255, 255, 255, .4);
+    margin-top: 3px;
+  }
+}
+
+.authRight {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  background: #fff;
+}
+
+.formBox {
+  width: 100%;
+  max-width: 400px;
+
+  h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: v.$ink;
+    letter-spacing: -.4px;
+    margin-bottom: 6px;
+  }
+}
+
+.sub {
+  font-size: 14px;
+  color: v.$ink-3;
+  margin-bottom: 32px;
+}
+
+.tabSwitch {
+  display: flex;
+  background: v.$bg-2;
+  border: 1px solid v.$border;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+
+.tabBtn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: v.$ink-3;
+  transition: all .2s;
+
+  &.active {
+    background: #fff;
+    color: v.$ink;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .1), 0 0 0 1px rgba(0, 0, 0, .04);
+  }
+}
+
+.field {
+  margin-bottom: 18px;
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: v.$ink-2;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid v.$border;
+    border-radius: 9px;
+    font-size: 14px;
+    color: v.$ink;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+    background: #fff;
+
+    &:focus {
+      border-color: v.$brand;
+      box-shadow: 0 0 0 3px rgba(232, 56, 26, .08);
+    }
+
+    &::placeholder {
+      color: v.$ink-4;
+    }
+  }
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 14px;
+  background: v.$brand;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: .1px;
+
+  &:hover {
+    background: v.$brand-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(232, 56, 26, .3);
+  }
+}
+
+.formPanel {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .authLeft {
+    display: none;
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "adobe-code-files-client-side-solution",
+    "id": "38820a90-9da0-47a3-ba75-3cdc1a8fbc9e",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.23.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "AdobeCodeFiles description"
+      },
+      "longDescription": {
+        "default": "AdobeCodeFiles description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "adobe-code-files Feature",
+        "description": "The feature that activates elements of the adobe-code-files solution.",
+        "id": "2a069de4-4fd5-4391-9e4c-b506796066e7",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/adobe-code-files.sppkg"
+  }
+}

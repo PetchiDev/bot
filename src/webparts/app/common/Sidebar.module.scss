@@ -1,0 +1,166 @@
+@use '../components/variables' as v;
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid v.$border;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.sidebarTop {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid v.$border;
+}
+
+.sidebarBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebarBrandIcon {
+  width: 32px;
+  height: 32px;
+  background: v.$brand;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+}
+
+.sidebarBrandName {
+  font-size: 15px;
+  font-weight: 800;
+  color: v.$ink;
+}
+
+.sidebarBrandSub {
+  font-size: 11px;
+  color: v.$ink-3;
+  margin-top: 1px;
+}
+
+.sidebarNav {
+  padding: 16px 12px;
+  flex: 1;
+}
+
+.sectionLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: v.$ink-4;
+  padding: 8px 10px 6px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all .15s;
+  font-size: 13px;
+  font-weight: 600;
+  color: v.$ink-3;
+  margin-bottom: 2px;
+
+  &:hover {
+    background: v.$bg-2;
+    color: v.$ink-2;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.navItem.active {
+  background: v.$brand-light;
+  color: v.$brand;
+}
+
+// Step nav items
+.navStep {
+  color: v.$ink-4;
+  cursor: default;
+
+  &:hover {
+    background: transparent;
+    color: v.$ink-4;
+  }
+}
+
+.navStep.done {
+  color: v.$success;
+
+  &:hover {
+    background: transparent;
+    color: v.$success;
+  }
+}
+
+.navStep.current {
+  color: v.$brand;
+
+  &:hover {
+    background: transparent;
+    color: v.$brand;
+  }
+}
+
+.stepDot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  border: 1.5px solid v.$border;
+  color: v.$ink-4;
+  background: #fff;
+}
+
+.stepDotDone {
+  background: v.$success;
+  border-color: v.$success;
+  color: #fff;
+}
+
+.stepDotCurrent {
+  background: v.$brand;
+  border-color: v.$brand;
+  color: #fff;
+}
+
+.navSignout {
+  color: v.$ink-3;
+
+  &:hover {
+    color: v.$brand;
+    background: v.$bg-2;
+  }
+}

@@ -1,0 +1,43 @@
+@use './variables' as v;
+
+:global {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background: v.$bg;
+    color: v.$ink;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+// ── APP SHELL (Dashboard + Chat) ──
+.appShell {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+}
+
+.appMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+}
+
+@media (max-width: 900px) {
+  .appShell {
+    flex-direction: column;
+  }
+}

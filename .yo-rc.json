@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.21.1",
+    "sdksVersions": {},
+    "version": "1.23.0",
+    "libraryName": "adobe-code-files",
+    "libraryId": "38820a90-9da0-47a3-ba75-3cdc1a8fbc9e",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "AdobeCodeFiles",
+    "solutionShortDescription": "AdobeCodeFiles description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

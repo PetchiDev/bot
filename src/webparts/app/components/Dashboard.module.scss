@@ -1,0 +1,326 @@
+@use './variables' as v;
+
+.dashWrap {
+  flex: 1;
+  background: v.$bg-2;
+  padding: 32px 36px;
+  overflow-y: auto;
+}
+
+// Stat cards
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statCard {
+  background: #fff;
+  border: 1px solid v.$border;
+  border-radius: 16px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow .2s;
+
+  &:hover {
+    box-shadow: v.$shadow;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+.statC1::before { background: linear-gradient(90deg, #E8381A, #FF6B35); }
+.statC2::before { background: linear-gradient(90deg, #7C3AED, #A855F7); }
+.statC3::before { background: linear-gradient(90deg, #2563EB, #60A5FA); }
+.statC4::before { background: linear-gradient(90deg, #16A34A, #4ADE80); }
+
+.statIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+.statC1 .statIcon { background: v.$brand-light; }
+.statC2 .statIcon { background: v.$purple-bg; }
+.statC3 .statIcon { background: v.$blue-bg; }
+.statC4 .statIcon { background: v.$success-bg; }
+
+.statNum {
+  font-size: 32px;
+  font-weight: 900;
+  color: v.$ink;
+  letter-spacing: -.8px;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: v.$ink-3;
+  margin-top: 4px;
+}
+
+.statMeta {
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 12px;
+
+  &.green { color: v.$success; }
+  &.blue { color: v.$blue; }
+  &.orange { color: v.$warning; }
+}
+
+// Dash sections
+.dashSection {
+  background: #fff;
+  border: 1px solid v.$border;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.noMargin {
+  margin-bottom: 0;
+}
+
+.dsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  h2 {
+    font-size: 15px;
+    font-weight: 800;
+    color: v.$ink;
+    margin: 0;
+  }
+}
+
+.dsAction {
+  font-size: 12px;
+  font-weight: 700;
+  color: v.$brand;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Tables
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: v.$ink-3;
+  border-bottom: 1px solid v.$border;
+}
+
+td {
+  padding: 13px 14px;
+  color: v.$ink-2;
+  border-bottom: 1px solid v.$bg-2;
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: v.$bg-2;
+}
+
+.cellStrong {
+  font-weight: 700;
+  color: v.$ink;
+}
+
+.cellSub {
+  font-size: 12px;
+  color: v.$ink-3;
+  margin-top: 2px;
+}
+
+.savingsText {
+  color: v.$success;
+  font-weight: 800;
+}
+
+// Pills
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pillGreen { background: v.$success-bg; color: v.$success; }
+.pillOrange { background: v.$warning-bg; color: v.$warning; }
+.pillBlue { background: v.$blue-bg; color: v.$blue; }
+.pillPurple { background: v.$purple-bg; color: v.$purple; }
+
+// Bottom row
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Quick Actions
+.qaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.qaItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1.5px solid v.$border;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all .2s;
+
+  &:hover {
+    border-color: v.$brand;
+    box-shadow: v.$shadow;
+  }
+}
+
+.qaIco {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.qaLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: v.$ink;
+}
+
+.qaSub {
+  font-size: 11px;
+  color: v.$ink-3;
+  margin-top: 2px;
+}
+
+// Licence breakdown bars
+.lbRow {
+  display: flex;
+}
+
+.lbRowSpaced {
+  margin-top: 14px;
+}
+
+.lbBarWrap {
+  flex: 1;
+}
+
+.lbBarHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.lbBarTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: v.$ink;
+}
+
+.lbBarValue {
+  font-size: 13px;
+  font-weight: 700;
+  color: v.$ink;
+}
+
+.lbTrack {
+  height: 8px;
+  background: v.$bg-2;
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.lbFill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width .6s ease;
+}
+
+.lbBarCaption {
+  font-size: 11px;
+  color: v.$ink-3;
+  margin-top: 4px;
+}
+
+.lbFooter {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid v.$border;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lbFooterLabel {
+  font-size: 12px;
+  color: v.$ink-3;
+}
+
+.lbFooterValue {
+  font-size: 16px;
+  font-weight: 900;
+  color: v.$success;
+}

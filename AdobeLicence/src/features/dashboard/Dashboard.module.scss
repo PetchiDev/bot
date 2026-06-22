@@ -1,0 +1,171 @@
+@use '../../assets/styles/variables' as v;
+
+.dashWrap {
+  flex: 1;
+  background: v.$bg-2;
+  padding: 32px 36px;
+  overflow-y: auto;
+}
+
+/* ───────────────────────────────────────────────────────── */
+/* BENTO GRID LAYOUT                                         */
+/* ───────────────────────────────────────────────────────── */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(140px, auto);
+  gap: 20px;
+  margin-bottom: 24px;
+
+  @media (max-width: 1100px) { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  @media (max-width: 640px) { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+.bentoCard {
+  background: #fff;
+  border: 1px solid v.$border;
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover { 
+    box-shadow: v.$shadow-lg; 
+    transform: translateY(-2px);
+  }
+}
+
+/* Grid Spanning Utilities */
+.colSpan2 { grid-column: span 2; }
+.colSpan3 { grid-column: span 3; }
+.colSpanFull { grid-column: 1 / -1; }
+.rowSpan2 { grid-row: span 2; }
+
+/* ───────────────────────────────────────────────────────── */
+/* STAT CARDS                                                */
+/* ───────────────────────────────────────────────────────── */
+.statCard {
+  padding: 22px;
+  justify-content: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+.statC1::before { background: linear-gradient(90deg, #E8381A, #FF6B35); }
+.statC2::before { background: linear-gradient(90deg, #7C3AED, #A855F7); }
+.statC3::before { background: linear-gradient(90deg, #2563EB, #60A5FA); }
+.statC4::before { background: linear-gradient(90deg, #16A34A, #4ADE80); }
+
+.statIcon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+
+.statC1 .statIcon { background: v.$brand-light; color: v.$brand; }
+.statC2 .statIcon { background: v.$purple-bg; color: v.$purple; }
+.statC3 .statIcon { background: v.$blue-bg; color: v.$blue; }
+.statC4 .statIcon { background: v.$success-bg; color: v.$success; }
+
+.statNum { font-size: 36px; font-weight: 900; color: v.$ink; letter-spacing: -1px; line-height: 1; }
+.statLabel { font-size: 14px; font-weight: 600; color: v.$ink-3; margin-top: 6px; }
+.statMeta { font-size: 12px; font-weight: 700; margin-top: 14px;
+  &.green { color: v.$success; }
+  &.blue  { color: v.$blue; }
+  &.orange { color: v.$warning; }
+}
+
+/* ───────────────────────────────────────────────────────── */
+/* CARD HEADERS & TABLES                                     */
+/* ───────────────────────────────────────────────────────── */
+.dsHead {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 8px;
+  h2 { font-size: 16px; font-weight: 800; color: v.$ink; margin: 0; }
+}
+
+.headGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.iconBrand { color: v.$brand; }
+
+.dsAction { font-size: 13px; font-weight: 700; color: v.$brand; cursor: pointer;
+  &:hover { text-decoration: underline; }
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 10px 16px; font-size: 12px; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase; color: v.$ink-4; border-bottom: 1px solid v.$border; }
+td { padding: 14px 16px; color: v.$ink-2; border-bottom: 1px solid v.$border-2; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: v.$bg-2; }
+
+.cellStrong { font-weight: 700; color: v.$ink; }
+.cellSub { font-size: 13px; color: v.$ink-3; margin-top: 3px; }
+.savingsText { color: v.$success; font-weight: 800; }
+
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 700; }
+.pillGreen  { background: v.$success-bg; color: v.$success; }
+.pillOrange { background: v.$warning-bg; color: v.$warning; }
+.pillBlue   { background: v.$blue-bg;    color: v.$blue; }
+.pillPurple { background: v.$purple-bg;  color: v.$purple; }
+
+/* ───────────────────────────────────────────────────────── */
+/* QUICK ACTIONS                                             */
+/* ───────────────────────────────────────────────────────── */
+.qaGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+.qaItem { 
+  display: flex; align-items: center; padding: 16px; gap: 14px;
+  border: 1.5px solid v.$border; border-radius: 16px; cursor: pointer; transition: all .2s;
+  background: #fff;
+  
+  &:hover { 
+    border-color: v.$brand; 
+    box-shadow: v.$shadow; 
+    transform: translateY(-2px);
+    .qaArrow { transform: translateX(4px); color: v.$brand; }
+  }
+}
+.qaIco { 
+  width: 42px; height: 42px; border-radius: 10px; 
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.qaText { flex: 1; }
+.qaLabel { font-size: 14px; font-weight: 700; color: v.$ink; }
+.qaSub   { font-size: 12px; color: v.$ink-3; margin-top: 2px; }
+.qaArrow { color: v.$ink-4; transition: all 0.2s; }
+
+/* ───────────────────────────────────────────────────────── */
+/* LICENCE BREAKDOWN                                         */
+/* ───────────────────────────────────────────────────────── */
+.lbRow { display: flex; }
+.lbRowSpaced { margin-top: 16px; }
+.lbBarWrap { flex: 1; }
+.lbBarHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.lbBarTitle { font-size: 14px; font-weight: 600; color: v.$ink; }
+.lbBarValue { font-size: 14px; font-weight: 700; color: v.$ink; }
+.lbTrack { height: 10px; background: v.$bg-2; border-radius: 100px; overflow: hidden; }
+.lbFill  { height: 100%; border-radius: 100px; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); }
+.lbBarCaption { font-size: 12px; color: v.$ink-3; margin-top: 6px; }
+.lbFooter { 
+  margin-top: auto; padding-top: 16px; border-top: 1px solid v.$border; 
+  display: flex; justify-content: space-between; align-items: center; 
+}
+.lbFooterLabel { font-size: 13px; color: v.$ink-3; font-weight: 500;}
+.lbFooterValue { font-size: 18px; font-weight: 900; color: v.$success; }

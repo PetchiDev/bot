@@ -1,0 +1,560 @@
+@use './variables' as v;
+
+.page {
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Nav ──
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 68px;
+  border-bottom: 1px solid v.$border;
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navBrandIcon {
+  width: 32px;
+  height: 32px;
+  background: v.$brand;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+}
+
+.navBrandName {
+  font-size: 17px;
+  font-weight: 800;
+  color: v.$ink;
+  letter-spacing: -.3px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 36px;
+
+  a {
+    font-size: 14px;
+    color: v.$ink-3;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color .2s;
+    position: relative;
+    padding-bottom: 2px;
+
+    &:hover {
+      color: v.$ink;
+    }
+  }
+
+  a.active {
+    color: v.$ink;
+    font-weight: 700;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -22px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: v.$brand;
+      border-radius: 2px;
+    }
+  }
+}
+
+.navActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btnNavGhost {
+  padding: 9px 18px;
+  border: 1.5px solid v.$border;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  cursor: pointer;
+  color: v.$ink;
+  transition: all .2s;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: v.$ink-2;
+  }
+}
+
+.btnNavSolid {
+  padding: 10px 20px;
+  background: v.$brand;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+
+  &:hover {
+    background: v.$brand-dark;
+  }
+}
+
+// ── Hero ──
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 60px 80px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.heroLeft {
+  flex: 1;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: v.$brand-light;
+  border: 1px solid rgba(232, 56, 26, .2);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: v.$brand;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.heroBadgeDot {
+  width: 6px;
+  height: 6px;
+  background: v.$brand;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.heroH1 {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: v.$ink;
+  margin-bottom: 22px;
+
+  span {
+    color: v.$brand;
+  }
+}
+
+.heroP {
+  font-size: 17px;
+  color: v.$ink-3;
+  line-height: 1.75;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.heroCta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btnHero {
+  padding: 16px 32px;
+  background: v.$brand;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: .1px;
+
+  &:hover {
+    background: v.$brand-dark;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232, 56, 26, .3);
+  }
+}
+
+.btnHeroOutline {
+  padding: 16px 32px;
+  border: 2px solid v.$border;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #fff;
+  cursor: pointer;
+  color: v.$ink;
+  transition: all .2s;
+
+  &:hover {
+    border-color: v.$ink-3;
+  }
+}
+
+.heroStats {
+  display: flex;
+  gap: 48px;
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid v.$border;
+  flex-wrap: wrap;
+}
+
+.hstat {
+  .val {
+    font-size: 30px;
+    font-weight: 900;
+    color: v.$ink;
+    letter-spacing: -.5px;
+  }
+
+  .lbl {
+    font-size: 13px;
+    color: v.$ink-3;
+    margin-top: 3px;
+  }
+}
+
+.heroRight {
+  width: 440px;
+  flex-shrink: 0;
+}
+
+.heroCard {
+  background: #fff;
+  border: 1px solid v.$border;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: v.$shadow-xl;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, v.$brand, v.$brand-mid);
+  }
+}
+
+.hcHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.hcTag {
+  font-size: 10px;
+  font-weight: 800;
+  color: v.$brand;
+  background: v.$brand-light;
+  padding: 4px 12px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.hcLive {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: v.$success;
+  font-weight: 600;
+}
+
+.hcLiveDot {
+  width: 6px;
+  height: 6px;
+  background: v.$success;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.hcTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: v.$ink;
+  margin-bottom: 4px;
+}
+
+.hcSub {
+  font-size: 12px;
+  color: v.$ink-3;
+  margin-bottom: 20px;
+}
+
+.hcRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid v.$bg-2;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.hcKey {
+  font-size: 13px;
+  color: v.$ink-3;
+}
+
+.hcVal {
+  font-size: 13px;
+  font-weight: 700;
+  color: v.$ink;
+}
+
+.hcSaving {
+  background: v.$success-bg;
+  border: 1px solid v.$success-border;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hcSavingIco {
+  font-size: 22px;
+}
+
+.hcSaving strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: v.$success;
+}
+
+.hcSaving small {
+  font-size: 12px;
+  color: v.$ink-3;
+}
+
+// ── Software listing ──
+.softwareWrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 64px 60px;
+
+  h1 {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -.6px;
+    margin-bottom: 8px;
+  }
+
+  > p {
+    font-size: 15px;
+    color: v.$ink-3;
+    margin-bottom: 40px;
+  }
+}
+
+.filterRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.filterBtn {
+  padding: 8px 20px;
+  border: 1.5px solid v.$border;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  cursor: pointer;
+  color: v.$ink-3;
+  transition: all .2s;
+
+  &.active {
+    background: v.$ink;
+    color: #fff;
+    border-color: v.$ink;
+  }
+}
+
+.swCard {
+  background: #fff;
+  border: 1.5px solid v.$border;
+  border-radius: 20px;
+  padding: 32px;
+  transition: all .25s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    border-color: v.$brand;
+    box-shadow: v.$shadow-lg;
+    transform: translateY(-3px);
+  }
+}
+
+.swCardInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.swIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #E8381A, #FF6B35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.swTag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: v.$brand;
+  background: v.$brand-light;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+
+.swTitle {
+  font-size: 22px;
+  font-weight: 800;
+  color: v.$ink;
+  margin-bottom: 8px;
+}
+
+.swDesc {
+  font-size: 14px;
+  color: v.$ink-3;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.swFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.swPrice {
+  font-size: 14px;
+  color: v.$brand;
+  font-weight: 700;
+}
+
+.btnLaunch {
+  padding: 11px 24px;
+  background: v.$brand;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+
+  &:hover {
+    background: v.$brand-dark;
+    transform: translateY(-1px);
+  }
+}
+
+.swSaving {
+  background: v.$success-bg;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  span {
+    font-size: 14px;
+    font-weight: 800;
+    color: v.$success;
+  }
+
+  small {
+    font-size: 12px;
+    color: v.$ink-3;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    padding: 0 24px;
+  }
+  .navLinks {
+    display: none;
+  }
+  .hero {
+    flex-direction: column;
+    padding: 60px 24px;
+    gap: 48px;
+  }
+  .heroRight {
+    width: 100%;
+  }
+  .softwareWrap {
+    padding: 40px 24px;
+  }
+}

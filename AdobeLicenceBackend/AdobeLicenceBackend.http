@@ -1,0 +1,6 @@
+@AdobeLicenceBackend_HostAddress = http://localhost:5058
+
+GET {{AdobeLicenceBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
