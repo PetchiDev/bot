@@ -27,7 +27,7 @@ const Chat: React.FC = () => {
             <Bot size={24} />
           </div>
           <div>
-            <div className={styles.chatAgentName}>Kryptos AI License Advisor</div>
+            <div className={styles.chatAgentName}>Verto AI License Advisor</div>
             <div className={styles.chatAgentSub}>
               Powered by Verto AI · Enterprise License Catalog
             </div>
@@ -51,7 +51,7 @@ const Chat: React.FC = () => {
         className={styles.copilotFrame}
         src={APP_CONSTANTS.COPILOT_IFRAME_SRC}
         allow="microphone"
-        title="Kryptos AI License Advisor - Copilot Studio"
+        title="Verto AI License Advisor - Copilot Studio"
       />
     </div>
   );

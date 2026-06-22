@@ -5,11 +5,13 @@ import { useAuthStore } from '../../store/authStore';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
 import type { PanelId } from '../../types';
-import { 
-  Activity, Layers, ShoppingCart, Bot, 
+import {
+  Activity, Layers, ShoppingCart, Bot,
   Sparkles, FileText, RefreshCcw, Users, ChevronRight
 } from 'lucide-react';
 import gsap from 'gsap';
+import { useQuery } from '@tanstack/react-query';
+import { getUserJourneySteps } from '../../api/services/userService';
 
 interface DashboardProps {
   onNavigate: (panel: PanelId) => void;
@@ -18,8 +20,21 @@ interface DashboardProps {
 const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const user = useAuthStore((s) => s.user);
   const navigate = useNavigate();
-  
+
   const bentoGridRef = useRef<HTMLDivElement>(null);
+
+  const { data: steps = [] } = useQuery({
+    queryKey: ['journey-steps', user.email],
+    queryFn: () => getUserJourneySteps(user.email),
+    enabled: !!user.email,
+  });
+
+  const selectPlanStep = steps.find(s => s.id === 'selectplan');
+  const spValue = selectPlanStep?.rawValue || '';
+
+  let activePlanCount = 1;
+  if (spValue === 'Yes') activePlanCount = 1;
+  else if (spValue === 'EYes') activePlanCount = 2;
 
   useEffect(() => {
     if (bentoGridRef.current) {
@@ -36,13 +51,13 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
     <div className={styles.dashWrap}>
       <Header
         title="Dashboard"
-        subtitle="Your Kryptos licensing overview"
+        subtitle="Your Verto licensing overview"
         orgLabel={user.company || 'Your Organisation'}
         showActiveBadge
       />
 
       <div className={styles.bentoGrid} ref={bentoGridRef}>
-        
+
         {/* Main Profile Card (Spans multiple columns) */}
         <div className={`${styles.bentoCard} ${styles.colSpan2} ${styles.rowSpan2}`}>
           <div className={styles.dsHead}>
@@ -91,8 +106,8 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         {/* Small Stat Cards */}
         <div className={`${styles.bentoCard} ${styles.statCard} ${styles.statC1}`}>
           <div className={styles.statIcon}><Activity size={20} /></div>
-          <div className={styles.statNum}>1</div>
-          <div className={styles.statLabel}>Active Plan</div>
+          <div className={styles.statNum}>{activePlanCount}</div>
+          <div className={styles.statLabel}>{activePlanCount > 1 ? 'Active Plans' : 'Active Plan'}</div>
           <div className={`${styles.statMeta} ${styles.green}`}>Creative Cloud All Apps</div>
         </div>
 
@@ -197,7 +212,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               </div>
               <ChevronRight className={styles.qaArrow} size={16} />
             </div>
-            
+
             <div className={styles.qaItem} onClick={() => navigate(ROUTES.CHAT)}>
               <div className={styles.qaIco} style={{ background: '#F0FDF4', color: '#16A34A' }}>
                 <FileText size={20} />

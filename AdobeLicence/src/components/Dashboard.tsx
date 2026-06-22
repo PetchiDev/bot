@@ -3,16 +3,16 @@ import { useNavigate } from '@tanstack/react-router';
 import styles from './Dashboard.module.scss';
 import Header from '../common/Header';
 import type { User, PanelId } from '../types';
-import { 
-  ClipboardCheck, 
-  Layers, 
-  ShoppingCart, 
-  Bot, 
-  TrendingUp, 
-  ArrowUpRight, 
-  FileDown, 
-  RotateCw, 
-  Users 
+import {
+  ClipboardCheck,
+  Layers,
+  ShoppingCart,
+  Bot,
+  TrendingUp,
+  ArrowUpRight,
+  FileDown,
+  RotateCw,
+  Users
 } from 'lucide-react';
 import gsap from 'gsap';
 
@@ -55,7 +55,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate }) => {
         title="Dashboard"
         subtitle="Your Adobe licensing overview"
         user={user}
-        orgLabel="Kryptos Technologies"
+        orgLabel="Verto"
         showActiveBadge
       />
 
@@ -139,7 +139,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate }) => {
               </tr>
               <tr>
                 <td><span className={styles.cellStrong}>Organisation</span></td>
-                <td>Kryptos Technologies</td>
+                <td>Verto</td>
                 <td><span className={`${styles.pill} ${styles.pillBlue}`}>Enterprise</span></td>
               </tr>
               <tr>

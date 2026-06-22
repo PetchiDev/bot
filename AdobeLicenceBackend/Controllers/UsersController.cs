@@ -81,6 +81,17 @@ public class UsersController : ControllerBase
     }
 
     /// <summary>
+    /// Gets the journey steps for a user from SharePoint.
+    /// </summary>
+    [HttpGet("{email}/journey-steps")]
+    [ProducesResponseType(typeof(IEnumerable<UserJourneyStepDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetJourneySteps(string email, [FromServices] AdobeLicenceBackend.Services.Interfaces.ISharePointService sharePointService)
+    {
+        var steps = await sharePointService.GetUserJourneyStepsAsync(email);
+        return Ok(steps);
+    }
+
+    /// <summary>
     /// Gets a user by ID.
     /// </summary>
     [HttpGet("{id}")]

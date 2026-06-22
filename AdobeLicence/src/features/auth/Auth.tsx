@@ -27,7 +27,7 @@ const Auth: React.FC = () => {
   useEffect(() => {
     // Initial page load animations
     const tl = gsap.timeline();
-    
+
     if (leftPanelRef.current) {
       tl.fromTo(
         leftPanelRef.current.children,
@@ -35,7 +35,7 @@ const Auth: React.FC = () => {
         { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: 'power3.out' }
       );
     }
-    
+
     if (rightFormRef.current) {
       gsap.fromTo(
         rightFormRef.current,
@@ -81,7 +81,7 @@ const Auth: React.FC = () => {
         <div className={styles.glow2} />
 
         <div className={styles.brand}>
-          <img src={logo} alt="Kryptos Logo" className={styles.brandLogo} />
+          <img src={logo} alt="Verto Logo" className={styles.brandLogo} />
         </div>
 
         <div className={styles.leftBody} ref={leftPanelRef}>
@@ -116,7 +116,7 @@ const Auth: React.FC = () => {
 
       <div className={styles.authRight}>
         <div className={styles.formBox} ref={rightFormRef}>
-          <h2>Welcome to Kryptos</h2>
+          <h2>Welcome to Verto </h2>
           <p className={styles.sub}>Sign in to your account or create a new one</p>
 
           <div className={styles.tabSwitch}>

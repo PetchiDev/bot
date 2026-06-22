@@ -5,38 +5,56 @@ import { useAuthStore } from '../../../store/authStore';
 import { ROUTES } from '../../../constants/routes';
 import type { PanelId } from '../../../types';
 import logo from '../../../assets/logo.png';
-import { LayoutDashboard, MessageSquare, LogOut } from 'lucide-react';
+import { LayoutDashboard, MessageSquare, LogOut, Loader2, Check, X } from 'lucide-react';
 import gsap from 'gsap';
+import { useQuery } from '@tanstack/react-query';
+import { getUserJourneySteps } from '../../../api/services/userService';
+import type { UserJourneyStep } from '../../../api/services/userService';
 
 interface SidebarProps {
   activePanel: PanelId;
   onNavigate: (panel: PanelId) => void;
 }
 
-interface StepItem {
-  id: string;
-  label: string;
-  state: 'done' | 'current' | 'upcoming';
-  stepNumber: number;
-}
-
-const STEPS: StepItem[] = [
-  { id: 'requirements', label: 'Requirements', state: 'done',     stepNumber: 1 },
-  { id: 'selectplan',   label: 'Select Plan',  state: 'done',     stepNumber: 2 },
-  { id: 'checkout',     label: 'Checkout',     state: 'current',  stepNumber: 4 },
-  { id: 'invoice',      label: 'Invoice',      state: 'upcoming', stepNumber: 5 },
-  { id: 'activation',   label: 'Activation',   state: 'upcoming', stepNumber: 6 },
-];
+const StepBadge: React.FC<{ step: UserJourneyStep }> = ({ step }) => {
+  if (step.state === 'done') {
+    return (
+      <span className={`${styles.stepDot} ${styles.stepDotDone}`}>
+        <Check size={12} strokeWidth={3} />
+      </span>
+    );
+  }
+  if (step.state === 'red') {
+    return (
+      <span className={`${styles.stepDot} ${styles.stepDotRed}`}>
+        <X size={12} strokeWidth={3} />
+      </span>
+    );
+  }
+  // upcoming / current
+  return (
+    <span className={`${styles.stepDot} ${step.state === 'current' ? styles.stepDotCurrent : ''}`}>
+      {step.stepNumber}
+    </span>
+  );
+};
 
 const Sidebar: React.FC<SidebarProps> = ({ activePanel, onNavigate }) => {
+  const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const navigate = useNavigate();
 
   const sidebarRef = useRef<HTMLElement>(null);
   const navItemsRef = useRef<(HTMLDivElement | null)[]>([]);
 
+  const { data: steps = [], isLoading } = useQuery({
+    queryKey: ['journey-steps', user.email],
+    queryFn: () => getUserJourneySteps(user.email),
+    enabled: !!user.email,
+    refetchInterval: 5000, // Sync with SharePoint changes every 5 seconds
+  });
+
   useEffect(() => {
-    // GSAP ease-in/ease-out entrance animation for sidebar items
     if (sidebarRef.current) {
       gsap.fromTo(
         sidebarRef.current,
@@ -44,15 +62,19 @@ const Sidebar: React.FC<SidebarProps> = ({ activePanel, onNavigate }) => {
         { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
       );
     }
-    
-    if (navItemsRef.current.length > 0) {
+  }, []);
+
+  useEffect(() => {
+    // Re-animate step items once they load
+    const items = navItemsRef.current.filter(Boolean);
+    if (items.length > 0) {
       gsap.fromTo(
-        navItemsRef.current,
+        items,
         { x: -20, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power2.out', delay: 0.2 }
+        { x: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' }
       );
     }
-  }, []);
+  }, [steps]);
 
   const handleSignOut = () => {
     logout();
@@ -69,13 +91,14 @@ const Sidebar: React.FC<SidebarProps> = ({ activePanel, onNavigate }) => {
     <aside className={styles.sidebar} ref={sidebarRef}>
       <div className={styles.sidebarTop}>
         <div className={styles.sidebarBrand}>
-          <img src={logo} alt="Kryptos Logo" className={styles.sidebarBrandLogo} />
+          <img src={logo} alt="Verto Logo" className={styles.sidebarBrandLogo} />
         </div>
       </div>
 
       <nav className={styles.sidebarNav}>
         <div className={styles.sectionLabel} ref={addToRefs}>Journey</div>
 
+        {/* Dashboard */}
         <div
           id="nav-dashboard"
           ref={addToRefs}
@@ -89,25 +112,33 @@ const Sidebar: React.FC<SidebarProps> = ({ activePanel, onNavigate }) => {
           Dashboard
         </div>
 
-        {STEPS.map((step) => (
-          <div
-            key={step.id}
-            ref={addToRefs}
-            className={`${styles.navItem} ${styles.navStep} ${
-              step.state === 'done' ? styles.done : step.state === 'current' ? styles.current : ''
-            }`}
-          >
-            <span
-              className={`${styles.stepDot} ${
-                step.state === 'done' ? styles.stepDotDone : step.state === 'current' ? styles.stepDotCurrent : ''
-              }`}
-            >
-              {step.state === 'done' ? '✓' : step.stepNumber}
-            </span>
-            {step.label}
+        {/* Journey Steps */}
+        {isLoading ? (
+          <div className={styles.navItem} style={{ color: '#aaa', gap: 8 }}>
+            <Loader2 size={16} className={styles.spinner} />
+            Loading...
           </div>
-        ))}
+        ) : (
+          steps.map((step) => (
+            <div
+              key={step.id}
+              ref={addToRefs}
+              className={`${styles.navItem} ${styles.navStep} ${step.state === 'done'
+                  ? styles.done
+                  : step.state === 'red'
+                    ? styles.stepRed
+                    : step.state === 'current'
+                      ? styles.current
+                      : ''
+                }`}
+            >
+              <StepBadge step={step} />
+              {step.label}
+            </div>
+          ))
+        )}
 
+        {/* AI Chat */}
         <div
           id="nav-chat"
           ref={addToRefs}
@@ -122,6 +153,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activePanel, onNavigate }) => {
           AI Advisor Chat
         </div>
 
+        {/* Sign out */}
         <div
           id="nav-signout"
           ref={addToRefs}

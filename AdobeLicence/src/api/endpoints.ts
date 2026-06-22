@@ -5,4 +5,7 @@ export const API_ENDPOINTS = {
   },
   COMPANIES: '/api/companies',
   QUESTIONS: '/api/questions',
+  USERS: {
+    JOURNEY_STEPS: (email: string) => `/api/users/${email}/journey-steps`,
+  },
 } as const;
